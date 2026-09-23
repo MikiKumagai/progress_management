@@ -51,7 +51,6 @@ CREATE TABLE projects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL,
     active BOOLEAN NOT NULL DEFAULT TRUE,
-    main_language TEXT NOT NULL,
     created_at DATE NOT NULL DEFAULT (DATE('now'))
 );
 

@@ -65,5 +65,5 @@ def sync_github_commits():
     for repository in repositories:
         url = f"https://api.github.com/repos/{owner}/{repository['name']}"
         commits = get_commits(url, headers, start, now, config.get("GITHUB_AUTHOR") or "")
-        project_model.save_commits(repository["full_name"], repository["language"] or "未設定", commits)
+        project_model.save_commits(repository["full_name"], commits)
     return len(repositories)

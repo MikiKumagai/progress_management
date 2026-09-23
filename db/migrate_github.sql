@@ -1,7 +1,6 @@
 CREATE TABLE IF NOT EXISTS projects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL,
-    main_language TEXT NOT NULL,
     created_at DATE NOT NULL DEFAULT (DATE('now'))
 );
 

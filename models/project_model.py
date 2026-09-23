@@ -1,15 +1,15 @@
 from services.db import get_connection
 
 
-def save_commits(name, language, commits):
+def save_commits(name, commits):
     """コミットごとに保存。同じリポジトリの同じSHAは上書きする。"""
     conn = get_connection()
     try:
         with conn:
             conn.execute("""
-                INSERT INTO projects (name, main_language) VALUES (?, ?)
-                ON CONFLICT(name) DO UPDATE SET main_language = excluded.main_language
-            """, (name, language))
+                INSERT INTO projects (name) VALUES (?)
+                ON CONFLICT(name) DO NOTHING
+            """, (name,))
             project_id = conn.execute("SELECT id FROM projects WHERE name = ?", (name,)).fetchone()[0]
             for commit in commits:
                 info = commit["commit"]

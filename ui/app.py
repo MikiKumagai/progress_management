@@ -7,12 +7,10 @@ from ui.pages.dictionary import DictionaryPage
 from ui.pages.wordbook_word import WordbookWordPage
 from ui.pages.wordbook_meaning import WordbookMeaningPage
 from ui.pages.wordbook_edit import WordbookEditPage
-from services.db import ensure_github_tables
 
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        ensure_github_tables()
         self.title("学習管理アプリ")
         self.geometry("600x600+600+100")
 

@@ -46,24 +46,12 @@ class LogProgressPage(tk.Frame):
         # バリデーションメッセージ
         self.error_label = tk.Label(self, text="", fg="red")
         self.error_label.grid(row=4, column=0, columnspan=6, padx=5, pady=5, sticky="e")
-
-        # 遷移ボタン
-        nav_task_setup = ttk.Button(self, text="課題登録", command=lambda: controller.show_frame("TaskSetupPage"))
-        nav_task_setup.grid(row=0, column=2, padx=5, pady=5, sticky="nsew")
-
-        # 遷移ボタン
-        nav_progress_overview = ttk.Button(self, text="進捗確認", command=lambda: controller.show_frame("ProgressOverviewPage"))
-        nav_progress_overview.grid(row=0, column=3, padx=5, pady=5, sticky="nsew")
-
-        # 遷移ボタン
-        nav_dictionary = ttk.Button(self, text="辞書", command=lambda: controller.show_frame("DictionaryPage"))
-        nav_dictionary.grid(row=0, column=4, padx=5, pady=5, sticky="nsew")
-        
-        # 遷移ボタン
-        nav_wordbook = ttk.Button(self, text="単語帳", command=lambda: controller.show_frame("WordbookMeaningPage"))
-        nav_wordbook.grid(row=0, column=5, padx=5, pady=5, sticky="nsew")   
         
         self.after(0, self.set_default_task)
+
+        # ページ遷移ボタン
+        nav_task_setup = ttk.Button(self, text="TOP", command=lambda: controller.show_frame("TopPage"))
+        nav_task_setup.grid(row=5, column=0, padx=5, pady=5, sticky="nsew")
 
     # データ取得共通メソッド
     def update_task_labels(self, task_id):

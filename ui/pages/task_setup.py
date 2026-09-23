@@ -62,7 +62,7 @@ class TaskSetupPage(tk.Frame):
         self.count_error_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5, sticky="e")
 
         # 遷移ボタン
-        nav_log_progress = ttk.Button(self, text="TOP", command=lambda: controller.show_frame("LogProgressPage"))
+        nav_log_progress = ttk.Button(self, text="TOP", command=lambda: controller.show_frame("TopPage"))
         nav_log_progress.grid(row=8, column=0, padx=5, pady=5, sticky="nsew")
 
     def on_check(self):
@@ -110,4 +110,4 @@ class TaskSetupPage(tk.Frame):
         self.total_count.delete(0, tk.END)
         self.total_count.config(state="normal")
         self.is_wordbook.set(0)
-        self.controller.show_frame("LogProgressPage")
+        self.controller.show_frame("TopPage")

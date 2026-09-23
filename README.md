@@ -51,16 +51,32 @@ python -m ui.app
 
 ## アイコンから起動（macOS）
 
-Automatorの「シェルスクリプトを実行」には、以下を設定します。
-パスはプロジェクトを配置した場所に合わせてください。
+Automatorの「シェルスクリプトを実行」には、以下を設定する。
 
 ```bash
 exec /bin/bash "/Users/kmmk/Private/学習管理アプリ/progress_management/launch_app.sh"
 ```
 
-`launch_app.sh`がプロジェクト直下へ移動し、`.venv`のPythonで起動します。
-依存ライブラリのインストールはセットアップ時に行ってください。
-起動時のエラーは `log/launcher.log` に記録されます。
+`launch_app.sh`がプロジェクト直下へ移動し、`.venv`のPythonで起動する。
+依存ライブラリのインストールはセットアップ時に行うこと。
+
+## GitHub連携
+
+プロジェクト直下の`.env`に下記設定する。
+
+```dotenv
+GITHUB_OWNER=your-account
+GITHUB_TOKEN=
+GITHUB_AUTHOR=
+```
+
+- `GITHUB_OWNER`にユーザー名または組織名を指定する。
+- 非公開リポジトリにはContents読み取り権限を持つトークンが必要。
+- トークンなしなら公開リポジトリ、ありならトークンで取得可能な指定所有者のリポジトリが対象となる。
+- 作者を限定する場合は`GITHUB_AUTHOR`にユーザー名かメールを指定する。
+
+「GitHub連携」でデフォルトブランチの直近30日間を取得し、コミットごとに保存する。
+各コミットの詳細APIから追加行数・削除行数を取得し、コミットごとに`additions`・`deletions`として保存する。
 
 ## データをCSVに出力
 

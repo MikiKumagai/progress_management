@@ -1,4 +1,5 @@
 import tkinter as tk
+from ui.pages.top import TopPage
 from ui.pages.log_progress import LogProgressPage
 from ui.pages.task_setup import TaskSetupPage
 from ui.pages.progress_overview import ProgressOverviewPage
@@ -22,13 +23,13 @@ class App(tk.Tk):
         container.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for F in (LogProgressPage, TaskSetupPage, ProgressOverviewPage, DictionaryPage, WordbookWordPage, WordbookMeaningPage, WordbookEditPage):
+        for F in (TopPage, LogProgressPage, TaskSetupPage, ProgressOverviewPage, DictionaryPage, WordbookWordPage, WordbookMeaningPage, WordbookEditPage):
             page_name = F.__name__
             frame = F(container, self)
             self.frames[page_name] = frame
             frame.grid(row=0, column=0, sticky="nsew")
 
-        self.show_frame("LogProgressPage")
+        self.show_frame("TopPage")
 
     def show_frame(self, page_name):
         frame = self.frames[page_name]

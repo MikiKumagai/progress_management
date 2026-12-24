@@ -45,3 +45,26 @@ CREATE TABLE wordbook_entries (
     meaning_learned_at DATE,
     FOREIGN KEY (task_id) REFERENCES tasks (id)
 );
+
+-- 7. 個人開発
+CREATE TABLE projects (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATE NOT NULL DEFAULT (DATE('now'))
+);
+
+-- 8. コミット記録
+CREATE TABLE commits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    commit_sha TEXT NOT NULL,
+    repository TEXT NOT NULL,
+    author TEXT NOT NULL,
+    committed_at TEXT NOT NULL,
+    message TEXT NOT NULL,
+    additions INTEGER NOT NULL DEFAULT 0,
+    deletions INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (project_id) REFERENCES projects (id),
+    CONSTRAINT unique_project_sha UNIQUE (project_id, commit_sha)
+);

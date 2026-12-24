@@ -49,7 +49,7 @@ class WordbookMeaningPage(tk.Frame):
         self.is_meaning_learned_check.grid(row=4, column=0, columnspan=6, padx=5, pady=5, sticky="nsew")
 
         # 遷移ボタン
-        nav_progress_overview = ttk.Button(self, text="TOP", command=lambda: controller.show_frame("LogProgressPage"))
+        nav_progress_overview = ttk.Button(self, text="TOP", command=lambda: controller.show_frame("TopPage"))
         nav_progress_overview.grid(row=6, column=0, padx=5, pady=5, sticky="nsew")
 
         # 遷移ボタン

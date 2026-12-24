@@ -13,3 +13,6 @@ log/
 cache/
 
 .DS_Store
+
+# GitHub連携の秘密情報
+.env
